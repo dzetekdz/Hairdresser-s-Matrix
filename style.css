@@ -1,0 +1,281 @@
+/* Import moderního fontu Montserrat a Playfair Display */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  background-color: #121212; /* Temné pozadí celé stránky */
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: rgba(18, 18, 18, 0.95);
+  backdrop-filter: blur(10px); /* Moderní efekt rozmazaného skla */
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #d4af37; /* Zlatá linka pod navbarem */
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #d4af37;
+}
+
+/* ===== HEADER ===== */
+header {
+  padding: 80px 20px;
+  text-align: center;
+  background: radial-gradient(circle at center, #252525 0%, #121212 100%);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.profile-img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #d4af37;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+}
+
+.header-top h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  margin: 0;
+  color: #d4af37; /* Zlatá Matrix */
+  text-align: left;
+}
+
+.header-top p {
+  margin: 0;
+  color: #a0a0a0;
+  text-align: left;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ===== BRACE TYPING ANIMACE ===== */
+#brace-typing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-top: 30px;
+  color: #ffffff;
+}
+
+.brace {
+  display: inline-block;
+  color: #d4af37;
+  font-size: 3.5rem;
+  opacity: 0; /* Pro JS animaci */
+  transform: scaleX(0); /* Pro JS animaci */
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.brace.open {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+#animatedText span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  min-width: 0.2em;
+}
+
+#animatedText span.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== SEKCE VŠEOBECNĚ ===== */
+section {
+  max-width: 950px;
+  margin: 50px auto;
+  padding: 40px;
+  background-color: #1e1e1e; /* Temně šedé panely sekcí */
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  border: 1px solid rgba(212, 175, 55, 0.1); /* Jemný zlatý border */
+}
+
+section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: #d4af37;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ===== OPRAVENÝ SYSTÉM RECENZÍ (Dark style) ===== */
+
+/* Nadpis sekce */
+#Recenze h2 {
+  color: #d4af37;
+  text-align: center;
+}
+
+/* Nadpis ve formuláři */
+.review-form h3 {
+  color: #ffffff; /* Bílý nadpis */
+  margin-top: 0;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Kontejner formuláře */
+.review-form {
+  background: rgba(255, 255, 255, 0.03); /* Velmi jemné pozadí pro odlišení formy */
+  padding: 30px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.2); /* Jemný zlatý border */
+  margin-bottom: 40px;
+}
+
+/* Styl pro vstupní pole (Input, Textarea, Select) */
+.review-form input, 
+.review-form textarea, 
+.review-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  background-color: #121212; /* Černé pozadí uvnitř polí */
+  border: 1px solid #333; /* Temně šedý rámeček */
+  border-radius: 5px;
+  color: #ffffff; /* Bílý text v polích */
+  font-family: inherit;
+  box-sizing: border-box; /* Důležité pro padding */
+}
+
+/* Styl pro Placeholder text */
+.review-form input::placeholder, 
+.review-form textarea::placeholder {
+  color: #a0a0a0; /* Šedý placeholder */
+  opacity: 1; /* Safari */
+}
+
+/* Styl při kliknutí do pole (Focus) */
+.review-form input:focus, 
+.review-form textarea:focus, 
+.review-form select:focus {
+  border-color: #d4af37; /* Zlatý border při aktivaci */
+  outline: none;
+}
+
+/* Tlačítko pro odeslání */
+.review-form button {
+  background-color: #d4af37; /* Zlaté pozadí tlačítka */
+  color: #000000; /* Černý text na zlaté */
+  border: none;
+  padding: 15px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Tlačítko při najetí myší */
+.review-form button:hover {
+  background-color: #ffffff; /* Bílé pozadí při hoveru */
+  transform: translateY(-2px);
+}
+
+/* ===== STYL ZOBRAZENÝCH RECENZÍ (Pod formulářem) ===== */
+
+/* Kontejner pro jednu recenzi */
+.review-item {
+  padding: 20px;
+  background-color: rgba(255,255,255,0.02); /* Temné pozadí recenze */
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1); /* Jemná zlatá čára */
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+/* Hlavička recenze */
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* Jméno klienta */
+.review-name {
+  font-weight: bold;
+  color: #ffffff; /* Bílé jméno na tmavém */
+}
+
+/* Zlaté hvězdičky */
+.stars {
+  color: #d4af37;
+}
+
+/* Text recenze */
+.review-text {
+  color: #b0b0b0; /* Světle šedý text recenze */
+  margin: 0;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Mobilní verze */
+@media (max-width: 768px) {
+  .header-top {
+    flex-direction: column;
+    text-align: center;
+  }
+  .header-top h1, .header-top p {
+    text-align: center;
+  }
+  #brace-typing {
+    font-size: 1.8rem;
+  }
+  .brace {
+    font-size: 2.2rem;
+  }
+  section {
+    margin: 20px 15px;
+    padding: 25px;
+  }
+}

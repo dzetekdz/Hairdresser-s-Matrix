@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Kadeřnictví Matrix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="#O nás">O nás</a></li>
+        <li><a href="#Služby">Služby</a></li>
+        <li><a href="#Ceník">Ceník</a></li>
+        <li><a href="#Galerie">Galerie</a></li>
+        <li><a href="#Recenze">Recenze</a></li>
+        <li><a href="#Kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <header>
+        <div class="header-top">
+            <img src="profil.jpg" alt="Logo Matrix" class="profile-img">
+            <div class="header-text-block">
+                <h1>Kadeřnictví Matrix</h1>
+                <p>Pánské / Dámské studio</p>
+            </div>
+        </div>
+
+        <div id="brace-typing">
+            <div class="brace left">🪮</div>
+            <div id="animatedText"></div>
+            <div class="brace right">✂️</div>
+        </div>
+    </header>
+
+    <section id="O nás">
+      <h2>O nás</h2>
+      <p>Vítejte v Kadeřnictví Matrix, místě, kde se střetává kreativita s precizností. Naše kadeřnické studio nabízí širokou škálu služeb pro muže i ženy, od klasických střihů až po moderní účesy. Naše zkušená kadeřnice je připravená vytvořit váš vysněný vzhled a poskytnout vám nezapomenutelný zážitek.</p>
+    </section>
+
+    <section id="Služby">
+      <h2>Služby</h2>
+      <ul class="services-list">
+        <li>Střihy pro muže a ženy</li>
+        <li>Barvení a melírování</li>
+        <li>Úprava vousů</li>
+        <li>Svatební a společenské účesy</li>
+        <li>Ošetření vlasů a poradenství</li>
+      </ul>
+    </section>
+
+    <section id="Ceník">
+      <h2>Ceník</h2>
+      <ul class="price-list">
+        <li><span>Střih:</span> <span>..... Kč</span></li>
+        <li><span>Barvení:</span> <span>..... Kč</span></li>
+        <li><span>Úprava vousů:</span> <span>..... Kč</span></li>
+        <li><span>Svatební účes:</span> <span>...... Kč</span></li>
+        <li><span>Ošetření vlasů:</span> <span>..... Kč</span></li>
+      </ul>
+    </section>
+
+    <section id="Galerie">
+      <h2>Galerie</h2>
+      <p style="text-align: center; color: #a0a0a0;">Podívejte se na naši galerii, kde najdete inspiraci pro svůj další účes. Brzy doplníme nové fotografie.</p>
+    </section>
+
+    <section id="Recenze">
+      <h2>Recenze od našich klientů</h2>
+      
+      <div class="review-form">
+        <h3>Napište nám svůj názor</h3>
+        <input type="text" id="rev-name" placeholder="Vaše jméno" required>
+        <select id="rev-rating">
+            <option value="5">⭐⭐⭐⭐⭐ (Výborné)</option>
+            <option value="4">⭐⭐⭐⭐ (Velmi dobré)</option>
+            <option value="3">⭐⭐⭐ (Dobré)</option>
+            <option value="2">⭐⭐ (Průměrné)</option>
+            <option value="1">⭐ (Špatné)</option>
+        </select>
+        <textarea id="rev-text" rows="3" placeholder="Jak jste byli spokojeni?" required></textarea>
+        <button id="submit-review">Odeslat recenzi</button>
+      </div>
+
+      <div id="reviews-container">
+        </div>
+    </section>
+
+    <section id="Kontakt">
+      <h2>Kontakt</h2>
+      <div style="text-align: center;">
+        <p>Adresa: Ulice 123, Město</p>
+        <p>Telefon: +420 123 456 789</p>
+        <p>Email: kontakt@kaderictvi-matrix.cz</p>
+      </div>
+    </section>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      /* --- Animace textu --- */
+      const word = "Kadeřnictví Matrix";
+      const container = document.getElementById("animatedText");
+      const braces = document.querySelectorAll(".brace");
+
+      container.innerHTML = '';
+      word.split("").forEach(letter => {
+        const span = document.createElement("span");
+        span.textContent = letter;
+        container.appendChild(span);
+      });
+
+      const spans = [...container.children];
+
+      function playAnimation() {
+        spans.forEach(s => s.classList.remove("visible"));
+        braces.forEach(b => b.classList.remove("open"));
+
+        setTimeout(() => {
+            braces.forEach(b => b.classList.add("open"));
+            spans.forEach((span, index) => {
+              setTimeout(() => {
+                span.classList.add("visible");
+              }, index * 80);
+            });
+        }, 300);
+
+        setTimeout(() => {
+          spans.forEach(s => s.classList.remove("visible"));
+          braces.forEach(b => b.classList.remove("open"));
+        }, 4000);
+      }
+      
+      playAnimation();
+      setInterval(playAnimation, 5000);
+
+      /* --- Logika Recenzí --- */
+      const reviewContainer = document.getElementById("reviews-container");
+      const submitBtn = document.getElementById("submit-review");
+
+      function displayReviews() {
+        const reviews = JSON.parse(localStorage.getItem("matrix_reviews")) || [
+            { name: "Anna M.", rating: 5, text: "Nejlepší střih v mém životě!" }
+        ];
+        
+        reviewContainer.innerHTML = reviews.map(r => `
+          <div class="review-item">
+            <div class="review-header">
+              <span class="review-name">${r.name}</span>
+              <span class="stars">${"⭐".repeat(r.rating)}</span>
+            </div>
+            <p class="review-text">${r.text}</p>
+          </div>
+        `).reverse().join('');
+      }
+
+      submitBtn.addEventListener("click", () => {
+        const nameInput = document.getElementById("rev-name");
+        const textInput = document.getElementById("rev-text");
+        const ratingInput = document.getElementById("rev-rating");
+
+        if(nameInput.value && textInput.value) {
+          const reviews = JSON.parse(localStorage.getItem("matrix_reviews")) || [];
+          reviews.push({ 
+            name: nameInput.value, 
+            rating: parseInt(ratingInput.value), 
+            text: textInput.value 
+          });
+          localStorage.setItem("matrix_reviews", JSON.stringify(reviews));
+          
+          nameInput.value = "";
+          textInput.value = "";
+          displayReviews();
+        } else {
+          alert("Prosím, vyplňte jméno i text recenze.");
+        }
+      });
+
+      displayReviews();
+    });
+    </script>
+</body>
+</html>
